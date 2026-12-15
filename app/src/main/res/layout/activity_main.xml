@@ -1,110 +1,147 @@
-
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FB"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:layout_marginTop="35dp"
-            android:background="#173B63"
-            android:gravity="center"
-            android:text="CLF"
-            android:textColor="#FFFFFF"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Campus Lost &amp; Found"
-            android:textColor="#173B63"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:gravity="center" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Find what you lost. Return what you found."
-            android:textColor="#667085"
-            android:textSize="16sp"
-            android:gravity="center" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="45dp"
-            android:background="#FFFFFF"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:elevation="4dp">
+            android:padding="22dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Lost something on campus?"
-                android:textColor="#173B63"
-                android:textSize="22sp"
+                android:text="CAMPUS COMMUNITY"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:gravity="center" />
+                android:letterSpacing="0.12" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Our campus community helps you reconnect with your belongings. Search lost items or report something you have found."
-                android:textColor="#667085"
+                android:text="Campus Lost &amp; Found"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Find lost belongings. Help others find theirs."
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp" />
+
+            <EditText
+                android:id="@+id/searchItems"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:hint="Search items..."
+                android:singleLine="true"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                android:backgroundTint="?attr/colorOutline"
+                android:elevation="2dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quick Actions"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/reportLostButton"
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:text="＋  Report Lost Item"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="?attr/colorPrimary"
+                android:textColor="?attr/colorOnPrimary" />
+
+            <Button
+                android:id="@+id/reportFoundButton"
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:text="＋  Report Found Item"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="?attr/colorSurface"
+                android:textColor="?attr/colorPrimary"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recent Listings"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/listingsMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No listings available yet.\nNew lost and found items will appear here."
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="15sp"
                 android:gravity="center"
-                android:lineSpacingExtra="5dp" />
+                android:padding="26dp"
+                android:background="?attr/colorSurface" />
+
+            <Button
+                android:id="@+id/myListingsButton"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:text="My Listings"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:backgroundTint="?attr/colorPrimaryContainer"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:layout_marginTop="24dp" />
+
+            <Button
+                android:id="@+id/settingsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Settings"
+                android:textAllCaps="false"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/logoutButton"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Logout"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorOnSurface"
+                android:backgroundTint="?attr/colorSurface"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp" />
 
         </LinearLayout>
-
-        <Button
-            android:id="@+id/loginButton"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="35dp"
-            android:text="Login"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#173B63" />
-
-        <Button
-            android:id="@+id/signupButton"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="14dp"
-            android:text="Create Account"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#173B63"
-            android:backgroundTint="#DCE8F4" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="20dp"
-            android:text="A smarter way to find your belongings"
-            android:textColor="#98A2B3"
-            android:textSize="13sp"
-            android:gravity="center" />
-
-    </LinearLayout>
-
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

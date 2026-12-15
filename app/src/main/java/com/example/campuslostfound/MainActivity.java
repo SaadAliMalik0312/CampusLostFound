@@ -1,45 +1,56 @@
-
 package com.example.campuslostfound;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {
+    Button settingsButton;
 
-    Button loginButton, signupButton;
+    Button reportLostButton, reportFoundButton, myListingsButton, logoutButton;
+    EditText searchItems;
+    TextView listingsMessage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applySavedTheme(this);
         SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        settingsButton = findViewById(R.id.settingsButton);
+        reportLostButton = findViewById(R.id.reportLostButton);
+        reportFoundButton = findViewById(R.id.reportFoundButton);
+        myListingsButton = findViewById(R.id.myListingsButton);
+        logoutButton = findViewById(R.id.logoutButton);
+        searchItems = findViewById(R.id.searchItems);
+        listingsMessage = findViewById(R.id.listingsMessage);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        reportLostButton.setOnClickListener(v ->
+                Toast.makeText(this, "Report Lost Item screen coming soon!", Toast.LENGTH_SHORT).show());
+
+        reportFoundButton.setOnClickListener(v ->
+                Toast.makeText(this, "Report Found Item screen coming soon!", Toast.LENGTH_SHORT).show());
+
+        myListingsButton.setOnClickListener(v ->
+                Toast.makeText(this, "My Listings screen coming soon!", Toast.LENGTH_SHORT).show());
+        settingsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+            startActivity(intent);
         });
-
-        loginButton = findViewById(R.id.loginButton);
-        signupButton = findViewById(R.id.signupButton);
-
-        loginButton.setOnClickListener(v -> {
+        logoutButton.setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
-        });
-
-        signupButton.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, SignupActivity.class);
-            startActivity(intent);
+            finish();
         });
     }
 }

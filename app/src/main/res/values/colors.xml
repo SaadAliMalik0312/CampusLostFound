@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand Colors -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#E3EDFA</color>
+    <color name="accent">#42A5F5</color>
+
+    <!-- Light Theme -->
+    <color name="light_background">#F4F7FB</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_text">#172B4D</color>
+    <color name="light_secondary_text">#65758B</color>
+    <color name="light_border">#DCE5F0</color>
+
+    <!-- Dark Theme -->
+    <color name="dark_background">#121826</color>
+    <color name="dark_surface">#1E293B</color>
+    <color name="dark_text">#F1F5F9</color>
+    <color name="dark_secondary_text">#B0BEC5</color>
+    <color name="dark_border">#334155</color>
+
+    <!-- Status Colors -->
+    <color name="success">#2E7D32</color>
+    <color name="warning">#F9A825</color>
+    <color name="error">#C62828</color>
 </resources>

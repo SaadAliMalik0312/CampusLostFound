@@ -1,8 +1,8 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FB"
+    android:background="?attr/colorSurface"
     android:fillViewport="true">
 
     <LinearLayout
@@ -18,7 +18,7 @@
             android:text="CLF"
             android:textSize="32sp"
             android:textStyle="bold"
-            android:textColor="#173B63"
+            android:textColor="?attr/colorPrimary"
             android:layout_marginTop="25dp" />
 
         <TextView
@@ -27,7 +27,7 @@
             android:text="Create Your Account"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#173B63"
+            android:textColor="?attr/colorOnSurface"
             android:layout_marginTop="15dp" />
 
         <TextView
@@ -35,14 +35,14 @@
             android:layout_height="wrap_content"
             android:text="Join Campus Lost &amp; Found"
             android:textSize="15sp"
-            android:textColor="#66758A"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:layout_marginTop="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#FFFFFF"
+            android:background="?attr/colorSurfaceContainer"
             android:padding="22dp"
             android:layout_marginTop="25dp">
 
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:text="Full Name"
                 android:textSize="14sp"
-                android:textColor="#26374A" />
+                android:textColor="?attr/colorOnSurface" />
 
             <EditText
                 android:id="@+id/signupName"
@@ -60,14 +60,16 @@
                 android:hint="Enter your full name"
                 android:inputType="textPersonName"
                 android:singleLine="true"
-                android:padding="12dp" />
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Email Address"
                 android:textSize="14sp"
-                android:textColor="#26374A"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginTop="14dp" />
 
             <EditText
@@ -77,14 +79,16 @@
                 android:hint="Enter your email"
                 android:inputType="textEmailAddress"
                 android:singleLine="true"
-                android:padding="12dp" />
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Password"
                 android:textSize="14sp"
-                android:textColor="#26374A"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginTop="14dp" />
 
             <EditText
@@ -94,14 +98,16 @@
                 android:hint="Create a password"
                 android:inputType="textPassword"
                 android:singleLine="true"
-                android:padding="12dp" />
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Confirm Password"
                 android:textSize="14sp"
-                android:textColor="#26374A"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginTop="14dp" />
 
             <EditText
@@ -111,15 +117,17 @@
                 android:hint="Confirm your password"
                 android:inputType="textPassword"
                 android:singleLine="true"
-                android:padding="12dp" />
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
 
             <Button
                 android:id="@+id/signupSubmitButton"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:text="Create Account"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#173B63"
+                android:textColor="?attr/colorOnPrimary"
+                android:backgroundTint="?attr/colorPrimary"
                 android:layout_marginTop="25dp" />
 
             <TextView
@@ -128,12 +136,10 @@
                 android:layout_height="wrap_content"
                 android:text="Already have an account? Login"
                 android:textSize="14sp"
-                android:textColor="#173B63"
+                android:textColor="?attr/colorPrimary"
                 android:gravity="center"
                 android:padding="16dp" />
 
         </LinearLayout>
-
     </LinearLayout>
-
 </ScrollView>
