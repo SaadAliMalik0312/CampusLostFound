@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CampusLostFound">
         <activity
+            android:theme="@style/Theme.CampusLostFound.Splash"
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
