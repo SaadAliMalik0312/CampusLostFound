@@ -12,9 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CampusLostFound">
         <activity
-            android:theme="@style/Theme.CampusLostFound.Splash"
             android:name=".MainActivity"
             android:exported="true"
+            android:theme="@style/Theme.CampusLostFound.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,6 +33,10 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="false" />
+        <activity
+            android:name=".ReportItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
