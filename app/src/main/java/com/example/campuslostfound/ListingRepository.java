@@ -2,6 +2,8 @@ package com.example.campuslostfound;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
 
 public class ListingRepository {
 
@@ -20,6 +22,16 @@ public class ListingRepository {
         db.collection("listings")
                 .document(listingId)
                 .set(listing)
+                .addOnCompleteListener(listener);
+    }
+
+    public void getRecentListings(
+            OnCompleteListener<QuerySnapshot> listener) {
+
+        db.collection("listings")
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(10)
+                .get()
                 .addOnCompleteListener(listener);
     }
 
