@@ -13,7 +13,9 @@ public class ListingRepository {
         db = FirebaseFirestore.getInstance();
     }
 
-    public void addListing(Listing listing, OnCompleteListener<Void> listener) {
+    public void addListing(
+            Listing listing,
+            OnCompleteListener<Void> listener) {
 
         String listingId = db.collection("listings").document().getId();
 
@@ -44,6 +46,35 @@ public class ListingRepository {
                 .addOnCompleteListener(listener);
     }
 
+    public void updateListing(
+            Listing listing,
+            OnCompleteListener<Void> listener) {
+
+        db.collection("listings")
+                .document(listing.getListingId())
+                .set(listing)
+                .addOnCompleteListener(listener);
+    }
+
+    public void deleteListing(
+            String listingId,
+            OnCompleteListener<Void> listener) {
+
+        db.collection("listings")
+                .document(listingId)
+                .delete()
+                .addOnCompleteListener(listener);
+    }
+
+    public void markAsReturned(
+            String listingId,
+            OnCompleteListener<Void> listener) {
+
+        db.collection("listings")
+                .document(listingId)
+                .update("status", "Returned")
+                .addOnCompleteListener(listener);
+    }
 
     public FirebaseFirestore getDatabase() {
         return db;

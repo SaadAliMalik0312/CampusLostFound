@@ -1,7 +1,7 @@
 
 package com.example.campuslostfound;
 
-public class Listing {
+public class Listing implements java.io.Serializable {
 
     private String listingId;
     private String userId;
