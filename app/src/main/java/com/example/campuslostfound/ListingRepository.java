@@ -30,7 +30,6 @@ public class ListingRepository {
 
         db.collection("listings")
                 .orderBy("timestamp", Query.Direction.DESCENDING)
-                .limit(10)
                 .get()
                 .addOnCompleteListener(listener);
     }
