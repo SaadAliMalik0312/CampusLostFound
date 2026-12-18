@@ -78,10 +78,13 @@ public class MainActivity extends AppCompatActivity {
         reportFoundButton.setOnClickListener(v ->
                 openReportForm("Found Item"));
 
-        myListingsButton.setOnClickListener(v ->
-                Toast.makeText(this,
-                        "My Listings screen coming soon!",
-                        Toast.LENGTH_SHORT).show());
+        myListingsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MyListingsActivity.class
+            );
+            startActivity(intent);
+        });
 
         settingsButton.setOnClickListener(v -> {
             Intent intent = new Intent(

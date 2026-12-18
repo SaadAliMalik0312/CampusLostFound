@@ -34,6 +34,17 @@ public class ListingRepository {
                 .addOnCompleteListener(listener);
     }
 
+    public void getMyListings(
+            String userId,
+            OnCompleteListener<QuerySnapshot> listener) {
+
+        db.collection("listings")
+                .whereEqualTo("userId", userId)
+                .get()
+                .addOnCompleteListener(listener);
+    }
+
+
     public FirebaseFirestore getDatabase() {
         return db;
     }
