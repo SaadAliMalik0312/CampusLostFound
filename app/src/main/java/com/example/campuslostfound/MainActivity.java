@@ -404,7 +404,23 @@ public class MainActivity extends AppCompatActivity {
             );
 
             statusText.setText(safeText(listing.getStatus()));
+            card.setOnClickListener(v -> {
 
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        ItemDetailsActivity.class
+                );
+
+                intent.putExtra("listingType", listing.getListingType());
+                intent.putExtra("itemName", listing.getItemName());
+                intent.putExtra("category", listing.getCategory());
+                intent.putExtra("description", listing.getDescription());
+                intent.putExtra("location", listing.getLocation());
+                intent.putExtra("date", listing.getDate());
+                intent.putExtra("status", listing.getStatus());
+
+                startActivity(intent);
+            });
             recentListingsContainer.addView(card);
         }
     }
