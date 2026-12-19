@@ -2,13 +2,18 @@
 package com.example.campuslostfound;
 
 import android.app.DatePickerDialog;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -20,13 +25,21 @@ public class ReportItemActivity extends AppCompatActivity {
     private Spinner reportTypeSpinner, categorySpinner;
     private EditText itemNameInput, descriptionInput;
     private EditText locationInput, dateInput;
-    private Button submitListingButton;
+
+    private Button submitListingButton, selectImageButton;
+    private ImageView itemImagePreview;
+
+    private Uri selectedImageUri;
 
     private ListingRepository listingRepository;
 
+    private ActivityResultLauncher<String> imagePickerLauncher;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         ThemeManager.applySavedTheme(this);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_report_item);
 
@@ -34,13 +47,19 @@ public class ReportItemActivity extends AppCompatActivity {
 
         reportTypeSpinner = findViewById(R.id.reportTypeSpinner);
         categorySpinner = findViewById(R.id.categorySpinner);
+
         itemNameInput = findViewById(R.id.itemNameInput);
         descriptionInput = findViewById(R.id.descriptionInput);
         locationInput = findViewById(R.id.locationInput);
         dateInput = findViewById(R.id.dateInput);
-        submitListingButton = findViewById(R.id.submitListingButton);
 
+        submitListingButton = findViewById(R.id.submitListingButton);
+        selectImageButton = findViewById(R.id.selectImageButton);
+        itemImagePreview = findViewById(R.id.itemImagePreview);
+
+        setupImagePicker();
         setupSpinners();
+
         String selectedType = getIntent().getStringExtra("REPORT_TYPE");
 
         if ("Found Item".equals(selectedType)) {
@@ -51,7 +70,36 @@ public class ReportItemActivity extends AppCompatActivity {
 
         dateInput.setOnClickListener(v -> openDatePicker());
 
+        selectImageButton.setOnClickListener(v ->
+                imagePickerLauncher.launch("image/*")
+        );
+
         submitListingButton.setOnClickListener(v -> submitListing());
+    }
+
+    private void setupImagePicker() {
+
+        imagePickerLauncher = registerForActivityResult(
+                new ActivityResultContracts.GetContent(),
+                uri -> {
+
+                    if (uri != null) {
+
+                        selectedImageUri = uri;
+
+                        itemImagePreview.setImageURI(selectedImageUri);
+                        itemImagePreview.setVisibility(View.VISIBLE);
+
+                        selectImageButton.setText("Change Image");
+
+                        Toast.makeText(
+                                this,
+                                "Image selected successfully",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                }
+        );
     }
 
     private void setupSpinners() {
@@ -105,6 +153,7 @@ public class ReportItemActivity extends AppCompatActivity {
         DatePickerDialog datePickerDialog = new DatePickerDialog(
                 this,
                 (view, year, month, dayOfMonth) -> {
+
                     String selectedDate = String.format(
                             java.util.Locale.getDefault(),
                             "%02d/%02d/%04d",
@@ -212,10 +261,13 @@ public class ReportItemActivity extends AppCompatActivity {
 
             } else {
 
+                String errorMessage = task.getException() != null
+                        ? task.getException().getMessage()
+                        : "Unknown error";
+
                 Toast.makeText(
                         ReportItemActivity.this,
-                        "Failed to submit report: "
-                                + task.getException().getMessage(),
+                        "Failed to submit report: " + errorMessage,
                         Toast.LENGTH_LONG
                 ).show();
             }

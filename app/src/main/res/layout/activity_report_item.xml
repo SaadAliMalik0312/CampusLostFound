@@ -27,7 +27,6 @@
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="14sp" />
 
-        <!-- Report Type -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,7 +40,6 @@
             android:layout_width="match_parent"
             android:layout_height="55dp" />
 
-        <!-- Item Name -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -58,7 +56,6 @@
             android:inputType="textCapSentences"
             android:padding="12dp" />
 
-        <!-- Category -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +69,6 @@
             android:layout_width="match_parent"
             android:layout_height="55dp" />
 
-        <!-- Description -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -90,7 +86,33 @@
             android:inputType="textCapSentences|textMultiLine"
             android:padding="12dp" />
 
-        <!-- Location -->
+        <!-- Image Upload -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Item Image"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/itemImagePreview"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginTop="10dp"
+            android:background="?attr/colorSurfaceVariant"
+            android:contentDescription="Selected item image preview"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/selectImageButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="Choose Item Image"
+            android:textAllCaps="false" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -107,7 +129,6 @@
             android:inputType="textCapSentences"
             android:padding="12dp" />
 
-        <!-- Date -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -125,7 +146,6 @@
             android:hint="Select date"
             android:padding="12dp" />
 
-        <!-- Submit -->
         <Button
             android:id="@+id/submitListingButton"
             android:layout_width="match_parent"
