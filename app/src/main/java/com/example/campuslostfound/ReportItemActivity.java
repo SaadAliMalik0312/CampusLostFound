@@ -11,6 +11,10 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.InputStream;
+import java.io.IOException;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -33,6 +37,7 @@ public class ReportItemActivity extends AppCompatActivity {
     private Uri selectedImageUri;
 
     private ListingRepository listingRepository;
+    private AIClassifier aiClassifier;
 
     private ActivityResultLauncher<String> imagePickerLauncher;
 
@@ -45,6 +50,15 @@ public class ReportItemActivity extends AppCompatActivity {
         setContentView(R.layout.activity_report_item);
 
         listingRepository = new ListingRepository();
+        try {
+            aiClassifier = new AIClassifier(this);
+        } catch (IOException e) {
+            Toast.makeText(
+                    this,
+                    "AI model could not be loaded",
+                    Toast.LENGTH_LONG
+            ).show();
+        }
 
         reportTypeSpinner = findViewById(R.id.reportTypeSpinner);
         categorySpinner = findViewById(R.id.categorySpinner);
@@ -91,6 +105,7 @@ public class ReportItemActivity extends AppCompatActivity {
 
                         itemImagePreview.setImageURI(selectedImageUri);
                         itemImagePreview.setVisibility(View.VISIBLE);
+                        predictImageCategory(selectedImageUri);
 
                         selectImageButton.setText("Change Image");
 
@@ -103,7 +118,90 @@ public class ReportItemActivity extends AppCompatActivity {
                 }
         );
     }
+    private void predictImageCategory(Uri imageUri) {
 
+        if (aiClassifier == null) {
+            Toast.makeText(
+                    this,
+                    "AI model is not available",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        try {
+            InputStream inputStream =
+                    getContentResolver().openInputStream(imageUri);
+
+            if (inputStream == null) {
+                Toast.makeText(
+                        this,
+                        "Unable to read selected image",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+            inputStream.close();
+
+            if (bitmap == null) {
+                Toast.makeText(
+                        this,
+                        "Invalid image",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            String prediction = aiClassifier.classify(bitmap);
+
+            String category = "";
+
+            switch (prediction) {
+                case "Bags":
+                case "Wallet":
+                    category = "Bags & Wallets";
+                    break;
+
+                case "Books":
+                    category = "Books & Stationery";
+                    break;
+
+                case "Keys":
+                    category = "Keys";
+                    break;
+
+                case "Mobile":
+                    category = "Electronics";
+                    break;
+            }
+
+            for (int i = 0; i < categorySpinner.getCount(); i++) {
+                if (categorySpinner.getItemAtPosition(i)
+                        .toString().equals(category)) {
+
+                    categorySpinner.setSelection(i);
+                    break;
+                }
+            }
+
+            Toast.makeText(
+                    this,
+                    "AI Prediction: " + prediction,
+                    Toast.LENGTH_LONG
+            ).show();
+
+            bitmap.recycle();
+
+        } catch (Exception e) {
+            Toast.makeText(
+                    this,
+                    "AI prediction failed: " + e.getMessage(),
+                    Toast.LENGTH_LONG
+            ).show();
+        }
+    }
     private void setupSpinners() {
 
         String[] reportTypes = {
@@ -288,5 +386,14 @@ public class ReportItemActivity extends AppCompatActivity {
                 ).show();
             }
         });
+    }
+    @Override
+    protected void onDestroy() {
+
+        if (aiClassifier != null) {
+            aiClassifier.close();
+        }
+
+        super.onDestroy();
     }
 }
