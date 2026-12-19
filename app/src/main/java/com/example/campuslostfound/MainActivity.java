@@ -421,6 +421,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("location", listing.getLocation());
                 intent.putExtra("date", listing.getDate());
                 intent.putExtra("status", listing.getStatus());
+                intent.putExtra("contactNumber", listing.getContactNumber());
 
                 startActivity(intent);
             });

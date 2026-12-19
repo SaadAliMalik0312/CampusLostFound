@@ -25,6 +25,7 @@ public class ReportItemActivity extends AppCompatActivity {
     private Spinner reportTypeSpinner, categorySpinner;
     private EditText itemNameInput, descriptionInput;
     private EditText locationInput, dateInput;
+    private EditText contactNumberInput;
 
     private Button submitListingButton, selectImageButton;
     private ImageView itemImagePreview;
@@ -52,6 +53,7 @@ public class ReportItemActivity extends AppCompatActivity {
         descriptionInput = findViewById(R.id.descriptionInput);
         locationInput = findViewById(R.id.locationInput);
         dateInput = findViewById(R.id.dateInput);
+        contactNumberInput = findViewById(R.id.contactNumberInput);
 
         submitListingButton = findViewById(R.id.submitListingButton);
         selectImageButton = findViewById(R.id.selectImageButton);
@@ -182,6 +184,7 @@ public class ReportItemActivity extends AppCompatActivity {
         String description = descriptionInput.getText().toString().trim();
         String location = locationInput.getText().toString().trim();
         String date = dateInput.getText().toString().trim();
+        String contactNumber = contactNumberInput.getText().toString().trim();
 
         String reportType = reportTypeSpinner.getSelectedItem().toString();
         String category = categorySpinner.getSelectedItem().toString();
@@ -215,7 +218,19 @@ public class ReportItemActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
             return;
         }
+        if (contactNumber.isEmpty()) {
+            contactNumberInput.setError("Enter contact number");
+            contactNumberInput.requestFocus();
+            return;
+        }
 
+        String digitsOnly = contactNumber.replaceAll("[^0-9]", "");
+
+        if (digitsOnly.length() < 7 || digitsOnly.length() > 15) {
+            contactNumberInput.setError("Enter a valid contact number");
+            contactNumberInput.requestFocus();
+            return;
+        }
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             Toast.makeText(this, "Please login first",
                     Toast.LENGTH_SHORT).show();
@@ -240,6 +255,7 @@ public class ReportItemActivity extends AppCompatActivity {
                 reportType,
                 System.currentTimeMillis()
         );
+        listing.setContactNumber(contactNumber);
 
         submitListingButton.setEnabled(false);
         submitListingButton.setText("Submitting...");

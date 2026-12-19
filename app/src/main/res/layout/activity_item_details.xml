@@ -84,6 +84,17 @@
             android:background="?attr/colorSurfaceVariant" />
 
         <TextView
+            android:id="@+id/detailContactNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Contact Number: Not available"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="16sp"
+            android:padding="14dp"
+            android:layout_marginTop="10dp"
+            android:background="?attr/colorSurfaceVariant" />
+
+        <TextView
             android:id="@+id/detailDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -13,6 +13,7 @@ public class ItemDetailsActivity extends AppCompatActivity {
     TextView detailCategory;
     TextView detailDescription;
     TextView detailLocation;
+    TextView detailContactNumber;
     TextView detailDate;
     TextView detailStatus;
 
@@ -29,6 +30,7 @@ public class ItemDetailsActivity extends AppCompatActivity {
         detailCategory = findViewById(R.id.detailCategory);
         detailDescription = findViewById(R.id.detailDescription);
         detailLocation = findViewById(R.id.detailLocation);
+        detailContactNumber = findViewById(R.id.detailContactNumber);
         detailDate = findViewById(R.id.detailDate);
         detailStatus = findViewById(R.id.detailStatus);
 
@@ -37,6 +39,7 @@ public class ItemDetailsActivity extends AppCompatActivity {
         String category = getIntent().getStringExtra("category");
         String description = getIntent().getStringExtra("description");
         String location = getIntent().getStringExtra("location");
+        String contactNumber = getIntent().getStringExtra("contactNumber");
         String date = getIntent().getStringExtra("date");
         String status = getIntent().getStringExtra("status");
 
@@ -59,6 +62,9 @@ public class ItemDetailsActivity extends AppCompatActivity {
         detailCategory.setText("Category: " + safeText(category));
         detailDescription.setText("Description: " + safeText(description));
         detailLocation.setText("Location: " + safeText(location));
+        detailContactNumber.setText(
+                "Contact Number: " + safeText(contactNumber)
+        );
         detailDate.setText("Date: " + safeText(date));
         detailStatus.setText("Status: " + safeText(status));
     }

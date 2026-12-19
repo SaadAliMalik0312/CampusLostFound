@@ -129,6 +129,25 @@
             android:inputType="textCapSentences"
             android:padding="12dp" />
 
+        <!-- Contact Number -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Contact Number *"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/contactNumberInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Enter your contact number"
+            android:inputType="phone"
+            android:maxLength="15"
+            android:padding="12dp" />
+
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

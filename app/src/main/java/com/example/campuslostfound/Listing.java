@@ -1,4 +1,3 @@
-
 package com.example.campuslostfound;
 
 public class Listing implements java.io.Serializable {
@@ -13,6 +12,7 @@ public class Listing implements java.io.Serializable {
     private String imageUrl;
     private String status;
     private String listingType;
+    private String contactNumber;
     private long timestamp;
 
     public Listing() {
@@ -35,6 +35,7 @@ public class Listing implements java.io.Serializable {
         this.status = status;
         this.listingType = listingType;
         this.timestamp = timestamp;
+        this.contactNumber = "";
     }
 
     public String getListingId() { return listingId; }
@@ -66,6 +67,9 @@ public class Listing implements java.io.Serializable {
 
     public String getListingType() { return listingType; }
     public void setListingType(String listingType) { this.listingType = listingType; }
+
+    public String getContactNumber() { return contactNumber; }
+    public void setContactNumber(String contactNumber) { this.contactNumber = contactNumber; }
 
     public long getTimestamp() { return timestamp; }
     public void setTimestamp(long timestamp) { this.timestamp = timestamp; }
